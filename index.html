@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a2b">
+  <title>Between Sessions — An Interactive Story</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span> BETWEEN SESSIONS</a>
+      <span class="edition">AN INTERACTIVE STORY <span aria-hidden="true"> / </span> 01</span>
+    </header>
+
+    <main id="game" tabindex="-1">
+      <section id="intro" class="intro">
+        <div class="eyebrow"><span class="pulse"></span> A STORY ABOUT CONNECTION</div>
+        <h1>Is it the game,<br>or <em>the loneliness?</em></h1>
+        <p class="lead">Somewhere between logging on and reaching out, there’s a story worth asking about.</p>
+        <div class="intro-bottom">
+          <div class="intro-copy">
+            <p>Follow Alex through a week of choices, friendships, and late-night games. Along the way, explore the research—and decide what you think.</p>
+            <button type="button" class="primary" id="start">Begin the story <span aria-hidden="true">↗</span></button>
+            <p class="small">ABOUT 5 MINUTES <span aria-hidden="true">·</span> YOUR CHOICES SHAPE THE STORY</p>
+          </div>
+          <div class="orbit-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="planet">✳</div><span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span>
+            <span class="art-label">PLAYER 01<br><strong>LOOKING FOR CONNECTION</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="story" hidden aria-labelledby="scene-title">
+        <div class="story-top"><span id="chapter-label"></span><span id="chapter-count"></span></div>
+        <div class="progress-track" aria-hidden="true"><div id="progress"></div></div>
+        <div class="story-grid">
+          <div class="story-main">
+            <p class="eyebrow" id="scene-time"></p>
+            <h1 id="scene-title"></h1>
+            <div class="story-text" id="scene-text"></div>
+            <p class="choice-label">WHAT WILL ALEX DO?</p>
+            <div id="choices" class="choices"></div>
+          </div>
+          <aside class="evidence" aria-labelledby="evidence-title">
+            <div class="evidence-icon" aria-hidden="true">✳</div>
+            <p class="eyebrow">A LITTLE CONTEXT</p>
+            <h2 id="evidence-title">Beyond the story</h2>
+            <div id="evidence-text"></div>
+            <a href="#sources">Explore the sources <span aria-hidden="true">↗</span></a>
+          </aside>
+        </div>
+      </section>
+
+      <section id="reflection" hidden aria-labelledby="reflection-title">
+        <p class="eyebrow">THE FINAL QUESTION</p>
+        <h1 id="reflection-title">Now, it’s <em>your turn.</em></h1>
+        <p class="lead">“Video games are a symptom of social isolation rather than its cause.”</p>
+        <p id="ending-text"></p>
+        <p>Alex’s story is fictional. The research suggests that the relationship can run in both directions, and that social play can also bring people together. What do you think?</p>
+        <form id="opinion-form">
+          <fieldset>
+            <legend>How far do you agree?</legend>
+            <div class="rating">
+              <label><input type="radio" name="opinion" value="Strongly disagree" required><span>Strongly<br>disagree</span></label>
+              <label><input type="radio" name="opinion" value="Disagree"><span>Disagree</span></label>
+              <label><input type="radio" name="opinion" value="Mixed or unsure"><span>Mixed or<br>unsure</span></label>
+              <label><input type="radio" name="opinion" value="Agree"><span>Agree</span></label>
+              <label><input type="radio" name="opinion" value="Strongly agree"><span>Strongly<br>agree</span></label>
+            </div>
+          </fieldset>
+          <label class="textarea-label" for="reason">Why do you feel that way? <span>(optional)</span></label>
+          <textarea id="reason" rows="4" placeholder="There’s no single right answer. Make your case..."></textarea>
+          <p class="small">YOUR RESPONSE STAYS IN THIS BROWSER AND IS NOT SAVED OR SENT.</p>
+          <button type="submit" class="primary">See your reflection <span aria-hidden="true">↗</span></button>
+        </form>
+        <div id="response" class="response" hidden aria-live="polite">
+          <p class="eyebrow">YOUR PERSPECTIVE</p>
+          <h2 id="response-opinion"></h2>
+          <p id="response-reason"></p>
+          <p>Thanks for thinking it through. Connection can look different for everyone.</p>
+          <button type="button" class="secondary" id="restart">Play again <span aria-hidden="true">↺</span></button>
+        </div>
+      </section>
+      <noscript><p>This story needs JavaScript enabled to play.</p></noscript>
+    </main>
+
+    <footer>
+      <details id="sources">
+        <summary>THE RESEARCH BEHIND THE STORY <span aria-hidden="true">＋</span></summary>
+        <p>These studies inform the story; Alex and their experiences are fictional. Associations, including those observed over time, do not by themselves prove causation.</p>
+        <ol>
+          <li>Byeon, H. (2025). Impact of video game addiction on social interaction: An observational review examining loneliness, social anxiety, and social activity. <em>World Journal of Psychiatry, 15</em>(12), 110653. <a href="https://doi.org/10.5498/wjp.v15.i12.110653">doi:10.5498/wjp.v15.i12.110653</a></li>
+          <li>Fam, J. Y., &amp; Männikkö, N. (2025). Loneliness and problematic media use: Meta-analysis of longitudinal studies. <em>Journal of Medical Internet Research, 27</em>, e60410. <a href="https://doi.org/10.2196/60410">doi:10.2196/60410</a></li>
+          <li>Gao, B., Cai, Y., Zhao, C., Qian, Y., Zheng, R., &amp; Liu, C. (2024). Longitudinal associations between loneliness and online game addiction among undergraduates: A moderated mediation model. <em>Acta Psychologica, 243</em>, 104134. <a href="https://doi.org/10.1016/j.actpsy.2024.104134">doi:10.1016/j.actpsy.2024.104134</a></li>
+          <li>Granic, I., Lobel, A., &amp; Engels, R. C. M. E. (2014). The benefits of playing video games. <em>American Psychologist, 69</em>(1), 66–78. <a href="https://doi.org/10.1037/a0034857">doi:10.1037/a0034857</a></li>
+          <li>Jung, E., &amp; Yu, J. (2025). The role of digital gaming in addressing loneliness among older adults: A scoping review. <em>Healthcare, 13</em>(17), 2140. <a href="https://doi.org/10.3390/healthcare13172140">doi:10.3390/healthcare13172140</a></li>
+          <li>Jung, J. Y., Choi, H. M., Hong, J. P., Kim, M. H., Kim, D., Park, S. H., Hahm, B.-J., &amp; An, J. H. (2025). Association of game use with loneliness and social isolation: A nationwide Korean study. <em>Psychiatry Investigation, 22</em>(6), 714–721. <a href="https://doi.org/10.30773/pi.2023.0385">doi:10.30773/pi.2023.0385</a></li>
+        </ol>
+      </details>
+      <div class="footer-bottom"><span>BETWEEN SESSIONS</span><span>MADE FOR CURIOUS MINDS ✦</span></div>
+    </footer>
+  </div>
+</body>
+</html>
