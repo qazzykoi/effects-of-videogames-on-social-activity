@@ -273,7 +273,18 @@ function updateTheme(newAlexType) {
   document.documentElement.style.setProperty("--accent-color", colors[newAlexType] || colors.struggling);
 }
 
+function resetAnimations() {
+  const storyMain = document.querySelector(".story-main");
+  if (storyMain) {
+    storyMain.style.animation = "none";
+    setTimeout(() => {
+      storyMain.style.animation = "";
+    }, 10);
+  }
+}
+
 function showScene() {
+  resetAnimations();
   const scene = scenes[currentScene];
   document.querySelector("#chapter-label").textContent = scene.chapter;
   document.querySelector("#chapter-count").textContent = `${String(currentScene + 1).padStart(2, "0")} / ${String(scenes.length).padStart(2, "0")}`;

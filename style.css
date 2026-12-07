@@ -101,6 +101,114 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
   50% { opacity: 0.6; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Scene and content animations */
+@keyframes fadeInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes slideInLeft {
+  from { 
+    opacity: 0; 
+    transform: translateX(-40px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+@keyframes slideInRight {
+  from { 
+    opacity: 0; 
+    transform: translateX(40px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+@keyframes popScale {
+  0% { 
+    opacity: 0; 
+    transform: scale(0.85); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dotFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes borderGlow {
+  0%, 100% { 
+    border-color: rgba(125, 208, 122, 0.3);
+    box-shadow: inset 0 0 10px rgba(125, 208, 122, 0.1);
+  }
+  50% { 
+    border-color: rgba(125, 208, 122, 0.8);
+    box-shadow: inset 0 0 20px rgba(125, 208, 122, 0.3);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes clickPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.02);
+    opacity: 0.8;
+  }
+}
+
+.consequence {
+  opacity: 0;
+  animation: slideInFromLeft 0.4s ease-out 0.2s forwards;
+  color: var(--accent-color);
+  font-weight: 500;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(125, 208, 122, 0.2);
+}
 h1, h2 { font-family: Georgia, serif; font-weight: 400; }
 h1 { 
   font-size: clamp(44px, 6vw, 76px); 
@@ -138,6 +246,9 @@ p { line-height: 1.8; color: #b8c5c3; font-weight: 300; }
   transform: translateY(-2px); 
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); 
 }
+.primary:active {
+  animation: popScale 0.3s ease-out;
+}
 .primary span, .secondary span { float: right; margin-left: 30px; }
 .secondary { 
   background: transparent; 
@@ -147,6 +258,10 @@ p { line-height: 1.8; color: #b8c5c3; font-weight: 300; }
 .secondary:hover { 
   background: rgba(255, 255, 255, 0.05); 
   border-color: rgba(255, 255, 255, 0.3); 
+  transform: scale(1.02);
+}
+.secondary:active {
+  animation: popScale 0.3s ease-out;
 }
 #intro { padding: 80px 0 60px; }
 .edition { 
@@ -157,15 +272,72 @@ p { line-height: 1.8; color: #b8c5c3; font-weight: 300; }
   color: #7a8e8b; 
   margin-bottom: 8px; 
 }
-.eyebrow { color: var(--accent-color); margin: 0 0 20px; opacity: 0.95; }
+.eyebrow { 
+  color: var(--accent-color); 
+  margin: 0 0 20px; 
+  opacity: 0.95; 
+  animation: fadeInUp 0.6s ease-out;
+}
+#intro h1 {
+  animation: slideInLeft 0.8s ease-out;
+}
+#intro .lead {
+  animation: slideInRight 0.8s ease-out 0.1s both;
+}
+#intro .primary {
+  animation: popScale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+#intro .orbit-art {
+  animation: popScale 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+.orbit {
+  animation: orbitSpin 20s linear infinite;
+}
+.orbit-dot {
+  animation: dotFloat 3s ease-in-out infinite;
+}
+.orbit-dot.dot-two {
+  animation-delay: 1.5s;
+}
 #game, #reflection { padding: 60px 0 90px; }
+.story-top {
+  animation: fadeInUp 0.6s ease-out;
+}
+.progress-track {
+  animation: slideInLeft 0.7s ease-out 0.1s both;
+}
+#progress {
+  animation: slideInRight 0.8s ease-out 0.2s both;
+}
 .story-grid { 
   display: grid; 
   grid-template-columns: 2fr 1fr; 
   gap: 60px; 
   margin-top: 50px; 
 }
-.choice-label { color: var(--accent-color); margin: 36px 0 16px; }
+.story-main {
+  animation: fadeInUp 0.7s ease-out 0.2s both;
+}
+#scene-title {
+  animation: slideInLeft 0.6s ease-out 0.3s both;
+}
+#scene-text {
+  animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+.story-text p {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+.story-text p:nth-child(1) { animation-delay: 0.5s; }
+.story-text p:nth-child(2) { animation-delay: 0.6s; }
+.story-text p:nth-child(3) { animation-delay: 0.7s; }
+.story-text p:nth-child(4) { animation-delay: 0.8s; }
+.story-text p:nth-child(5) { animation-delay: 0.9s; }
+.choice-label { 
+  color: var(--accent-color); 
+  margin: 36px 0 16px;
+  animation: slideInLeft 0.5s ease-out 0.5s both;
+}
 #chapter, #time { 
   font-size: 11px; 
   font-weight: 600; 
@@ -201,6 +373,21 @@ p { line-height: 1.8; color: #b8c5c3; font-weight: 300; }
   background: rgba(255, 255, 255, 0.05); 
 }
 .choice span:last-child { margin-left: auto; color: var(--accent-color); opacity: 0.7; }
+.choices .choice {
+  opacity: 0;
+  animation: slideInLeft 0.5s ease-out forwards;
+}
+.choices .choice:nth-child(1) { animation-delay: 0.6s; }
+.choices .choice:nth-child(2) { animation-delay: 0.7s; }
+.choices .choice:nth-child(3) { animation-delay: 0.8s; }
+.choices .choice:nth-child(4) { animation-delay: 0.9s; }
+.choices .choice:hover {
+  transform: translateX(8px);
+  animation: none;
+}
+.choice:active {
+  animation: clickPulse 0.3s ease-out;
+}
 .evidence { 
   border-left: 3px solid var(--accent-color); 
   background: rgba(255, 255, 255, 0.03); 
@@ -211,7 +398,16 @@ p { line-height: 1.8; color: #b8c5c3; font-weight: 300; }
   line-height: 1.6; 
   color: #a8b5b2;
 }
-.evidence-icon { color: var(--accent-color); font-size: 26px; margin-bottom: 20px; opacity: 0.9; }
+.evidence-icon { 
+  color: var(--accent-color); 
+  font-size: 26px; 
+  margin-bottom: 20px; 
+  opacity: 0.9;
+  animation: bounce 2s ease-in-out infinite;
+}
+aside.evidence {
+  animation: slideInRight 0.7s ease-out 0.3s both;
+}
 .evidence strong { 
   color: #c8cbc8; 
   font-weight: 600; 
@@ -221,6 +417,7 @@ details {
   border-radius: 6px; 
   padding: 0; 
   margin-top: 40px;
+  animation: fadeInUp 0.6s ease-out;
 }
 details > summary { 
   padding: 20px 24px; 
@@ -229,19 +426,24 @@ details > summary {
   gap: 12px; 
   align-items: center; 
   background: rgba(255, 255, 255, 0.02);
+  transition: all 0.3s ease;
 }
 details > summary:hover { 
   border-color: var(--accent-color); 
   background: rgba(255, 255, 255, 0.05);
+  padding-left: 28px;
 }
 details summary::before { 
   content: '▶'; 
-  transition: transform 0.2s; 
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   display: inline-block; 
   width: 1em;
 }
 details[open] summary::before { transform: rotate(90deg); }
-details > div { padding: 24px; }
+details > div { 
+  padding: 24px;
+  animation: fadeInUp 0.4s ease-out;
+}
 details a { color: var(--accent-color); overflow-wrap: anywhere; }
 .progress-track { 
   display: flex; 
@@ -290,10 +492,12 @@ legend {
   border-color: var(--accent-color); 
   background: rgba(var(--accent-color-adjusted), 0.12);
   color: var(--accent-color);
+  animation: popScale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .rating label:hover span { 
   border-color: var(--accent-color); 
   background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
 }
 .rating span { 
   display: block; 
@@ -325,6 +529,7 @@ legend {
   background: rgba(255, 255, 255, 0.03); 
   border-left: 3px solid var(--accent-color); 
   border-radius: 2px;
+  animation: popScale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 #response-reason { margin-top: 12px; color: #a8b5b2; }
 #restart { 
@@ -332,11 +537,28 @@ legend {
   background: transparent; 
   color: var(--accent-color); 
   border: 1px solid var(--accent-color); 
+  animation: slideInLeft 0.5s ease-out 0.2s both;
 }
 #restart:hover { 
   background: rgba(var(--accent-color-adjusted), 0.08);
+  transform: scale(1.05);
 }
 #opinion-form { margin-top: 40px; }
+form {
+  animation: fadeInUp 0.6s ease-out;
+}
+#reflection {
+  animation: fadeInUp 0.7s ease-out;
+}
+#reflection h1 {
+  animation: slideInLeft 0.6s ease-out 0.1s both;
+}
+#reflection .lead {
+  animation: slideInRight 0.6s ease-out 0.2s both;
+}
+fieldset {
+  animation: popScale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
 footer { 
   border-top: 1px solid rgba(255, 255, 255, 0.08); 
   padding: 40px 0; 
@@ -367,6 +589,7 @@ footer {
   padding: 40px 30px;
   margin: 40px 0;
   text-align: center;
+  animation: popScale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .alex-reveal h2 {
@@ -374,11 +597,14 @@ footer {
   font-weight: 600;
   margin: 0 0 15px 0;
   letter-spacing: 0.03em;
+  animation: slideInLeft 0.5s ease-out 0.1s both;
 }
 
 .alex-emoji {
   font-size: 48px;
   margin: 0 0 15px 0;
+  animation: bounce 1s ease-in-out infinite;
+  animation-delay: 0.3s;
 }
 
 .alex-type {
@@ -388,6 +614,7 @@ footer {
   text-transform: uppercase;
   color: var(--accent-color);
   margin: 0 0 20px 0;
+  animation: slideInRight 0.5s ease-out 0.2s both;
 }
 
 .alex-description {
@@ -397,6 +624,7 @@ footer {
   max-width: 400px;
   margin: 20px auto 0;
   font-style: italic;
+  animation: fadeInUp 0.5s ease-out 0.3s both;
 }
 
 @media (max-width: 760px) {
